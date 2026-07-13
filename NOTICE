@@ -1,0 +1,19 @@
+vscode-papyrus
+Copyright 2026 vscode-papyrus contributors
+
+This product is licensed under the Apache License, Version 2.0.
+See the LICENSE file for the full license text.
+
+--------------------------------------------------------------------------------
+Third-party components
+--------------------------------------------------------------------------------
+
+This extension renders UML element icons using the built-in VS Code product
+icons (codicons). No Eclipse Papyrus artwork is bundled. Eclipse Papyrus and its
+icons are trademarks and copyrighted works of the Eclipse Foundation, distributed
+under the Eclipse Public License; they are referenced here only for
+interoperability and inspiration and are not redistributed by this project.
+
+Runtime dependencies:
+  - @xml-tools/parser (Apache-2.0)
+  - @xml-tools/ast (Apache-2.0)

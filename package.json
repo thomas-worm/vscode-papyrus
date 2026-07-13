@@ -1,0 +1,186 @@
+{
+  "name": "vscode-papyrus",
+  "displayName": "Papyrus",
+  "description": "Browse and edit Eclipse Papyrus (Papyrus-Desktop) UML models directly in VS Code.",
+  "version": "0.0.1",
+  "license": "Apache-2.0",
+  "publisher": "thomas-worm",
+  "pricing": "Free",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "papyrus",
+    "uml",
+    "model",
+    "emf",
+    "xmi"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thomas-worm/vscode-papyrus.git"
+  },
+  "bugs": {
+    "url": "https://github.com/thomas-worm/vscode-papyrus/issues"
+  },
+  "homepage": "https://github.com/thomas-worm/vscode-papyrus",
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:**/*.uml"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "papyrus-uml",
+        "aliases": [
+          "Papyrus UML Model"
+        ],
+        "extensions": [
+          ".uml"
+        ],
+        "icon": {
+          "light": "media/papyrus-activity.svg",
+          "dark": "media/papyrus-activity.svg"
+        },
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "papyrusExplorer",
+          "title": "Papyrus",
+          "icon": "media/papyrus-activity.svg"
+        }
+      ],
+      "panel": [
+        {
+          "id": "papyrusProperties",
+          "title": "Papyrus Properties",
+          "icon": "media/papyrus-activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "papyrusExplorer": [
+        {
+          "id": "papyrusModels",
+          "name": "Models",
+          "icon": "media/papyrus-activity.svg"
+        },
+        {
+          "id": "papyrusModelExplorer",
+          "name": "Model Explorer",
+          "icon": "media/papyrus-activity.svg"
+        }
+      ],
+      "papyrusProperties": [
+        {
+          "id": "papyrusPropertiesView",
+          "type": "webview",
+          "name": "Properties"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "papyrusModels",
+        "contents": "No Papyrus models were found in this workspace.\nOpen a folder that contains a Papyrus-Desktop model (a .uml file with a .di, .pdst or .notation sibling).\n[Rescan Workspace](command:papyrus.refreshModels)"
+      },
+      {
+        "view": "papyrusModelExplorer",
+        "contents": "Select a model in the Models view to browse its element hierarchy."
+      }
+    ],
+    "commands": [
+      {
+        "command": "papyrus.refreshModels",
+        "title": "Rescan Workspace for Models",
+        "category": "Papyrus",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "papyrus.selectModel",
+        "title": "Select Active Model",
+        "category": "Papyrus"
+      },
+      {
+        "command": "papyrus.openCommentBody",
+        "title": "Edit Comment Body",
+        "category": "Papyrus",
+        "icon": "$(markdown)"
+      },
+      {
+        "command": "papyrus.revealElement",
+        "title": "Show Element Properties",
+        "category": "Papyrus"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "papyrus.refreshModels",
+          "when": "view == papyrusModels",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "papyrus.openCommentBody",
+          "when": "view == papyrusModelExplorer && viewItem == papyrusComment",
+          "group": "inline"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "papyrus.selectModel",
+          "when": "false"
+        },
+        {
+          "command": "papyrus.revealElement",
+          "when": "false"
+        },
+        {
+          "command": "papyrus.openCommentBody",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\"",
+    "compile-tests": "tsc -p tsconfig.test.json",
+    "test:unit": "npm run compile-tests && mocha",
+    "test:integration": "npm run compile-tests && npm run build && vscode-test",
+    "test": "npm run test:unit && npm run test:integration"
+  },
+  "dependencies": {
+    "@xml-tools/ast": "^5.0.5",
+    "@xml-tools/parser": "^1.0.11"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.9",
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.96.0",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1",
+    "esbuild": "^0.28.1",
+    "eslint": "^9.16.0",
+    "mocha": "^10.8.2",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0"
+  }
+}
