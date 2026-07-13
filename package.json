@@ -1,6 +1,6 @@
 {
-  "name": "vscode-papyrus",
-  "displayName": "Papyrus",
+  "name": "eclipse-papyrus",
+  "displayName": "Eclipse Papyrus",
   "description": "Browse and edit Eclipse Papyrus (Papyrus-Desktop) UML models directly in VS Code.",
   "version": "0.0.1",
   "license": "Apache-2.0",
